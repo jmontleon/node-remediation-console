@@ -1,22 +1,23 @@
 import {
-  Button,
-  Modal,
-  ModalVariant,
-  Text,
-  Alert,
-  TextVariants,
-  Stack,
-  StackItem,
-  TextContent,
-  Icon,
-} from "@patternfly/react-core";
+	Button,
+	Content,
+	Alert,
+	ContentVariants,
+	Stack,
+	StackItem,
+	Icon
+} from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { unpauseNodeHealthCheck } from "apis/nodeHealthCheckApis";
 import * as React from "react";
 
 import { NodeHealthCheckModalProps } from "./propTypes";
 import { useNodeHealthCheckTranslation } from "localization/useNodeHealthCheckTranslation";
 import { InfoCircleIcon } from "@patternfly/react-icons";
-import { global_palette_blue_300 as infoColor } from "@patternfly/react-tokens";
+import { t_temp_dev_tbd as infoColor /* CODEMODS: you should update this color token, original v5 token was global_palette_blue_300 */ } from "@patternfly/react-tokens";
 import EnhancedTextList from "components/shared/EnhancedTextList";
 
 export const UnpauseModal: React.FC<NodeHealthCheckModalProps> = ({
@@ -71,20 +72,20 @@ export const UnpauseModal: React.FC<NodeHealthCheckModalProps> = ({
     >
       <Stack hasGutter>
         <StackItem>
-          <TextContent>
-            <Text component={TextVariants.h4}>{t(`Pause reasons`)}</Text>
-          </TextContent>
+          <Content>
+            <Content component={ContentVariants.h4}>{t(`Pause reasons`)}</Content>
+          </Content>
         </StackItem>
         <StackItem>
           <EnhancedTextList textList={pauseRequests} />
         </StackItem>
         <StackItem>
-          <Text>
+          <Content component="p">
             <Icon size="sm" color={infoColor.value}>
               <InfoCircleIcon />
             </Icon>
             &nbsp;{`${infoMessage}`}
-          </Text>
+          </Content>
         </StackItem>
       </Stack>
       {error && (

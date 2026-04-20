@@ -83,13 +83,12 @@ const getEmptyMsg = (selectedLabels: string[]) => {
     // eslint-disable-next-line react-hooks/rules-of-hooks
     const { t } = useNodeHealthCheckTranslation();
     return (
-      <EmptyState>
-        <Title headingLevel="h2" size="lg">
+      <EmptyState titleText={<Title headingLevel="h2" size="lg">
           {selectedLabels.length === 0
             ? t("No nodes were selected, use filter to select nodes")
             : t("No nodes match the selected labels")}
-        </Title>
-      </EmptyState>
+        </Title>}>
+        </EmptyState>
     );
   };
   return component;

@@ -1,20 +1,20 @@
 //a text list that keeps each text in a separate line, shows an ellipsis and a tooltip if the text is too long
 
-import { TextList, TextListItem } from "@patternfly/react-core";
+import { Content,  } from "@patternfly/react-core";
 import * as React from "react";
 import EllipsisToolTip from "./EllipsisTooltip";
 import "./enhanced-text-list.css";
 
 const EnhancedTextList: React.FC<{ textList: string[] }> = ({ textList }) => (
-  <TextList className="nhc-enhanced-text-list__list">
+  <Content component="ul" className="nhc-enhanced-text-list__list">
     {textList.map((text, idx) => (
       <EllipsisToolTip content={text} key={idx}>
-        <TextListItem className="nhc-enhanced-text-list__list-item">
+        <Content component="li" className="nhc-enhanced-text-list__list-item">
           {text}
-        </TextListItem>
+        </Content>
       </EllipsisToolTip>
     ))}
-  </TextList>
+  </Content>
 );
 
 export default EnhancedTextList;

@@ -1,16 +1,18 @@
 import {
-  Alert,
-  Button,
-  Form,
-  FormGroup,
-  MenuToggle,
-  MenuToggleElement,
-  Modal,
-  ModalVariant,
-  Select,
-  SelectList,
-  SelectOption,
-} from "@patternfly/react-core";
+	Alert,
+	Button,
+	Form,
+	FormGroup,
+	MenuToggle,
+	MenuToggleElement,
+	Select,
+	SelectList,
+	SelectOption
+} from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import * as React from "react";
 import { useNodeHealthCheckTranslation } from "localization/useNodeHealthCheckTranslation";
 import { useField, useFormikContext } from "formik";

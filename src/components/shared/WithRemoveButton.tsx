@@ -29,16 +29,14 @@ export const WithRemoveButton = ({
       </FlexItem>
 
       <FlexItem id="remove-button">
-        <Button
+        <Button icon={<MinusCircleIcon />}
           type="button"
           variant="plain"
           onClick={onClick}
           isDisabled={isDisabled}
           data-test={dataTest}
           aria-label={ariaLabel}
-        >
-          <MinusCircleIcon />
-        </Button>
+         />
       </FlexItem>
     </Flex>
   );

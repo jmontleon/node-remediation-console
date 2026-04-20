@@ -16,7 +16,11 @@ import {
 import { Remediator } from "../../../../data/types";
 import { useNodeHealthCheckTranslation } from "../../../../localization/useNodeHealthCheckTranslation";
 import RemediatorField from "./RemediatorField";
-import { DragDrop, Draggable, Droppable } from "@patternfly/react-core";
+import {
+	DragDrop,
+	Draggable,
+	Droppable
+} from '@patternfly/react-core/deprecated';
 import { WithRemoveButton } from "../../../shared/WithRemoveButton";
 import { GripVerticalIcon, InfoCircleIcon } from "@patternfly/react-icons";
 import { getDurationHelptext } from "../../../../copiedFromConsole/utils/durationUtils";

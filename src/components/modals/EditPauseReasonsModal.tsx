@@ -1,15 +1,17 @@
 import {
-  Alert,
-  Button,
-  Form,
-  FormGroup,
-  FormHelperText,
-  HelperText,
-  HelperTextItem,
-  Modal,
-  ModalVariant,
-  TextInput,
-} from "@patternfly/react-core";
+	Alert,
+	Button,
+	Form,
+	FormGroup,
+	FormHelperText,
+	HelperText,
+	HelperTextItem,
+	TextInput
+} from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { getFieldId } from "copiedFromConsole/formik-fields/field-utils";
 import * as React from "react";
 

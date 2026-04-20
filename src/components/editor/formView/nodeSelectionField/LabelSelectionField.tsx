@@ -1,12 +1,11 @@
 import {
-  Chip,
-  ChipGroup,
-  Flex,
-  FlexItem,
-  SelectGroup,
-  SelectOption,
-  SelectList,
-} from "@patternfly/react-core";
+	Label, LabelGroup, Flex,
+	FlexItem,
+	SelectGroup,
+	SelectOption,
+	SelectList
+} from '@patternfly/react-core';
+
 import { NodeKind } from "copiedFromConsole/types/node";
 import { useNodeHealthCheckTranslation } from "localization/useNodeHealthCheckTranslation";
 import * as React from "react";
@@ -116,7 +115,7 @@ const LabelSelectionField = ({
         <Flex flexWrap={{ default: "nowrap" }}>
           {selectedRoleLabels.length > 0 && (
             <FlexItem>
-              <ChipGroup
+              <LabelGroup
                 key="roles"
                 categoryName={t("Role")}
                 collapsedText={t("Show more")}
@@ -124,30 +123,30 @@ const LabelSelectionField = ({
                 defaultIsOpen
               >
                 {selectedRoleLabels.map((label) => (
-                  <Chip key={label} onClick={() => onDeleteLabel(label)}>
+                  <Label variant="outline" key={label} onClose={() => onDeleteLabel(label)}>
                     {label === getRoleLabel(Role.WORKER)
                       ? getRoleTitle(t, Role.WORKER)
                       : getRoleTitle(t, Role.CONTROL_PLANE)}
-                  </Chip>
+                  </Label>
                 ))}
-              </ChipGroup>
+              </LabelGroup>
             </FlexItem>
           )}
           <FlexItem>
-            <ChipGroup
+            <LabelGroup
               key="labels"
               categoryName={t("Labels")}
               collapsedText={t("Show more")}
               expandedText={t("Show less")}
               defaultIsOpen
-              numChips={2}
+              numLabels={2}
             >
               {field.value.map((label) => (
-                <Chip key={label} onClick={() => onDeleteLabel(label)}>
+                <Label variant="outline" key={label} onClose={() => onDeleteLabel(label)}>
                   {label}
-                </Chip>
+                </Label>
               ))}
-            </ChipGroup>
+            </LabelGroup>
           </FlexItem>
         </Flex>
       )}

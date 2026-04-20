@@ -1,10 +1,12 @@
 import {
-  Alert,
-  Button,
-  ButtonVariant,
-  Modal,
-  ModalVariant,
-} from "@patternfly/react-core";
+	Alert,
+	Button,
+	ButtonVariant
+} from '@patternfly/react-core';
+import {
+	Modal,
+	ModalVariant
+} from '@patternfly/react-core/deprecated';
 import { deleteNodeHealthCheck } from "apis/nodeHealthCheckApis";
 import * as React from "react";
 import { useNodeHealthCheckTranslation } from "localization/useNodeHealthCheckTranslation";
