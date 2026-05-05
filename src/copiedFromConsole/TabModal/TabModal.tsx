@@ -9,8 +9,10 @@ import {
   ButtonVariant,
   Form,
   Modal,
-  ModalBoxFooter,
-  ModalProps,
+  ModalBody,
+  ModalFooter,
+  ModalHeader,
+  ModalHeaderProps,
   ModalVariant,
   Stack,
   StackItem,
@@ -30,7 +32,7 @@ type TabModalProps<T extends K8sResourceCommon = K8sResourceCommon> = {
   positionTop?: boolean;
   submitBtnVariant?: ButtonVariant;
   submitBtnType?: ButtonProps["type"];
-  titleIconVariant?: ModalProps["titleIconVariant"];
+  titleIconVariant?: ModalHeaderProps["titleIconVariant"];
 };
 
 export type TabModalFC = <T extends K8sResourceCommon = K8sResourceCommon>(
@@ -84,48 +86,49 @@ const TabModal: TabModalFC = React.memo(
         position={positionTop ? "top" : undefined}
         className="ocs-modal"
         onClose={closeModal}
-        title={headerText}
-        titleIconVariant={titleIconVariant}
         isOpen={isOpen}
         id="tab-modal"
       >
-        <Form>
-          {children}
-          {error && (
-            <StackItem>
-              <Alert
-                isInline
-                variant={AlertVariant.danger}
-                title={t("An error occurred")}
-              >
-                <Stack hasGutter>
-                  <StackItem>{error.message}</StackItem>
-                  {error?.href && (
-                    <StackItem>
-                      <a href={error.href} target="_blank" rel="noreferrer">
-                        {error.href}
-                      </a>
-                    </StackItem>
-                  )}
-                </Stack>
-              </Alert>
-            </StackItem>
-          )}
-          <ModalBoxFooter>
-            <Button
-              onClick={handleSubmit}
-              isDisabled={isDisabled || isSubmitting}
-              isLoading={isSubmitting}
-              variant={submitBtnVariant ?? "primary"}
-              type={submitBtnType}
-            >
-              {submitBtnText || t("Save")}
-            </Button>
-            <Button onClick={closeModal} variant="link">
-              {t("Cancel")}
-            </Button>
-          </ModalBoxFooter>
-        </Form>
+        <ModalHeader title={headerText} titleIconVariant={titleIconVariant} />
+        <ModalBody>
+          <Form>
+            {children}
+            {error && (
+              <StackItem>
+                <Alert
+                  isInline
+                  variant={AlertVariant.danger}
+                  title={t("An error occurred")}
+                >
+                  <Stack hasGutter>
+                    <StackItem>{error.message}</StackItem>
+                    {error?.href && (
+                      <StackItem>
+                        <a href={error.href} target="_blank" rel="noreferrer">
+                          {error.href}
+                        </a>
+                      </StackItem>
+                    )}
+                  </Stack>
+                </Alert>
+              </StackItem>
+            )}
+          </Form>
+        </ModalBody>
+        <ModalFooter>
+          <Button
+            onClick={handleSubmit}
+            isDisabled={isDisabled || isSubmitting}
+            isLoading={isSubmitting}
+            variant={submitBtnVariant ?? "primary"}
+            type={submitBtnType}
+          >
+            {submitBtnText || t("Save")}
+          </Button>
+          <Button onClick={closeModal} variant="link">
+            {t("Cancel")}
+          </Button>
+        </ModalFooter>
       </Modal>
     );
   }

@@ -29,7 +29,7 @@ const NodeHealthCheckDetailsTab: React.FC<
   }
   return (
     <>
-      <PageSection variant="light">
+      <PageSection variant="secondary">
         <Grid hasGutter>
           <SectionHeading text={t("NodeHealthCheck details")} />
           <GridItem span={5}>
@@ -44,7 +44,7 @@ const NodeHealthCheckDetailsTab: React.FC<
           </GridItem>
         </Grid>
       </PageSection>
-      <PageSection variant="light">
+      <PageSection variant="secondary">
         <SectionHeading text={t("Unhealthy Conditions")} />
         <UnhealthyConditionsTable nodeHealthCheck={nodeHealthCheck} />
       </PageSection>

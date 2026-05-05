@@ -1,14 +1,11 @@
 import { GreenCheckCircleIcon } from "@openshift-console/dynamic-plugin-sdk";
 import {
   Popover,
-  TextContent,
-  TextVariants,
-  Text,
-  TextListItem,
+  Content,
+  ContentVariants,
   Button,
   Stack,
   StackItem,
-  TextList,
   PopoverProps,
 } from "@patternfly/react-core";
 import {
@@ -29,8 +26,8 @@ import { useNodeHealthCheckTranslation } from "localization/useNodeHealthCheckTr
 import NotAvailable from "../list/NotAvailable";
 import { useModals } from "components/modals/ModalsContext";
 import { TFunction } from "i18next";
-import { global_link_Color as okColor } from "@patternfly/react-tokens";
-import { global_danger_color_100 as dangerColor } from "@patternfly/react-tokens";
+import { t_global_text_color_link_default as okColor } from "@patternfly/react-tokens";
+import { t_global_color_status_danger_default as dangerColor } from "@patternfly/react-tokens";
 import EllipsisToolTip from "components/shared/EllipsisTooltip";
 import "./nhc-status.css";
 
@@ -101,20 +98,20 @@ const PausePopoverContent: React.FC<{
   return (
     <Stack>
       <StackItem>
-        <Text component={TextVariants.h4} data-test="status-reason">
+        <Content component={ContentVariants.h4} data-test="status-reason">
           {t("{{count}} pause reason", { count: pauseReasons.length })}
-        </Text>
+        </Content>
       </StackItem>
       <StackItem>
-        <TextList className="nhc-enhanced-text-list__list">
+        <Content component="ul" className="nhc-enhanced-text-list__list">
           {pauseReasonsToShow.map((reason, idx) => (
             <EllipsisToolTip content={reason} key={idx}>
-              <TextListItem className="nhc-enhanced-text-list__list-item">
+              <Content component="li" className="nhc-enhanced-text-list__list-item">
                 {reason}
-              </TextListItem>
+              </Content>
             </EllipsisToolTip>
           ))}
-        </TextList>
+        </Content>
       </StackItem>
       {pauseReasons.length > 3 && (
         <StackItem>
@@ -165,10 +162,10 @@ const PopoverContent: React.FC<{
           onEditPauseReasons={onEditPauseReasons}
         />
       ) : (
-        <TextContent>
-          <Text component={TextVariants.h4}>{getPhaseLabel(t, phase)}</Text>
-          <Text data-test="status-reason">{reason}</Text>
-        </TextContent>
+        <Content>
+          <Content component={ContentVariants.h4}>{getPhaseLabel(t, phase)}</Content>
+          <Content data-test="status-reason">{reason}</Content>
+        </Content>
       )}
     </>
   );

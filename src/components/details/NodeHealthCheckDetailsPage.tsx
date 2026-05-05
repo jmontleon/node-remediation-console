@@ -14,7 +14,7 @@ import NodeHealthCheckYAMLTab from "./NodeHealthCheckYamlTab";
 import { useNodeHealthCheckNavigation } from "navigation/useNodeHealthCheckNavigation";
 import { withFallback } from "copiedFromConsole/error";
 import { StatusBox } from "copiedFromConsole/utils/status-box";
-import { PageSection } from "@patternfly/react-core";
+import { Page, PageSection } from "@patternfly/react-core";
 
 export const useNodeHealthCheckTabs = () => {
   const { t } = useNodeHealthCheckTranslation();
@@ -49,9 +49,11 @@ const NodeHealthCheckDetailsPage_ = ({ name }: { name: string }) => {
   return (
     <StatusBox loadError={loadError} data={nodeHealthCheck} loaded={loaded}>
       <ModalsContextProvider>
-        <PageSection variant="light">
-          <NodeHealthCheckDetailsHeading nodeHealthCheck={nodeHealthCheck} />
-        </PageSection>
+        <Page>
+          <PageSection variant="secondary">
+            <NodeHealthCheckDetailsHeading nodeHealthCheck={nodeHealthCheck} />
+          </PageSection>
+        </Page>
         <HorizontalNav pages={tabs} resource={nodeHealthCheck} />
         <Modals onDelete={() => navigation.gotoList()} />
       </ModalsContextProvider>

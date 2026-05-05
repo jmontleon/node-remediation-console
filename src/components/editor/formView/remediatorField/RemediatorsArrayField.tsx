@@ -134,7 +134,7 @@ const SingleRemediatorField = ({
               icon={<GripVerticalIcon />}
               style={{
                 padding:
-                  "var(--pf-c-expandable-section__toggle--PaddingTop) 0 var(--pf-c-expandable-section__toggle--PaddingBottom) 0",
+                  "var(--pf-c-expandable-section__toggle--PaddingBlockStart) 0 var(--pf-c-expandable-section__toggle--PaddingBlockEnd) 0",
               }}
               variant="plain"
             />
@@ -146,7 +146,7 @@ const SingleRemediatorField = ({
               }
               isIndented
               isExpanded={isExpanded}
-              onToggle={() => toggleExpand(index)}
+              onToggle={(_event, _isExpanded) => toggleExpand(index)}
             >
               <>
                 <RemediatorField fieldName={`${fieldName}`} />

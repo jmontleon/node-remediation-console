@@ -6,6 +6,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   Divider,
   HelperTextItem,
   HelperText,
@@ -46,7 +47,7 @@ export const RemediationTemplateKindField: React.FC<
 
   const onSelect = (
     _event: React.MouseEvent<Element, MouseEvent> | undefined,
-    value: string | number | undefined
+    value: SelectOptionProps['value']
   ) => {
     if (value === USE_CUSTOM_KIND) {
       // Don't set the value, just open the modal

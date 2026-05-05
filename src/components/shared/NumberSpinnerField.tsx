@@ -53,7 +53,7 @@ const NumberSpinnerField: React.FC<NumberSpinnerFieldProps> = ({
       fieldId={props.name}
       label={label}
       isRequired={required}
-      labelIcon={labelIcon}
+      labelHelp={labelHelp}
     >
       <NumberInput
         name={props.name}
