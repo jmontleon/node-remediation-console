@@ -16,7 +16,7 @@ import {
 import { Remediator } from "../../../../data/types";
 import { useNodeHealthCheckTranslation } from "../../../../localization/useNodeHealthCheckTranslation";
 import RemediatorField from "./RemediatorField";
-import { DragDrop, Draggable, Droppable } from "@patternfly/react-core";
+import { DragDropSort, DraggableObject } from "@patternfly/react-drag-drop";
 import { WithRemoveButton } from "../../../shared/WithRemoveButton";
 import { GripVerticalIcon, InfoCircleIcon } from "@patternfly/react-icons";
 import { getDurationHelptext } from "../../../../copiedFromConsole/utils/durationUtils";
@@ -165,12 +165,6 @@ const SingleRemediatorField = ({
   );
 };
 
-interface SourceType {
-  droppableId: string;
-  index: number;
-}
-type DestinationType = SourceType;
-
 const reorder = (list: Remediator[], startIndex: number, endIndex: number) => {
   const result = list;
   const [removed] = result.splice(startIndex, 1);
@@ -217,16 +211,19 @@ const RemediatorsArrayFieldContent = ({
 
   const debounce = useDebounce(onOrderFieldChange, 300);
 
-  const onDrop = (source: SourceType, dest: DestinationType) => {
+  const onDrop = (
+    _event: unknown,
+    _items: DraggableObject[],
+    oldIndex?: number,
+    newIndex?: number
+  ) => {
     debounce.cancel();
-    if (dest) {
-      const newItems = reorder(remediators, source.index, dest.index).map(
+    if (oldIndex !== undefined && newIndex !== undefined) {
+      const newItems = reorder(remediators, oldIndex, newIndex).map(
         (r, idx) => ({ ...r, order: idx })
       );
       setRemediators(newItems);
-      return true;
     }
-    return false;
   };
 
   const onAdd = () => {
@@ -240,34 +237,33 @@ const RemediatorsArrayFieldContent = ({
     push(newRemediator);
   };
 
+  const draggableItems: DraggableObject[] = (remediators || []).map(
+    (_remediator, index) => ({
+      id: `${_remediator.id}`,
+      content: (
+        <SingleRemediatorField
+          key={_remediator.id}
+          index={index}
+          remove={remove}
+          fieldName={`${fieldName}[${index}]`}
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-return
+          onOrderChanged={() => debounce(_remediator.id)}
+          isExpanded={expanded[_remediator.id]}
+          toggleExpand={() =>
+            setExpanded({
+              ...expanded,
+              [_remediator.id]: !expanded[_remediator.id],
+            })
+          }
+          isRemoveDisabled={remediators.length === 1}
+        />
+      ),
+    })
+  );
+
   return (
     <>
-      <DragDrop onDrop={onDrop}>
-        <Droppable>
-          <>
-            {remediators?.map((_remediator, index) => (
-              <Draggable key={index}>
-                <SingleRemediatorField
-                  key={_remediator.id}
-                  index={index}
-                  remove={remove}
-                  fieldName={`${fieldName}[${index}]`}
-                  // eslint-disable-next-line @typescript-eslint/no-unsafe-return
-                  onOrderChanged={() => debounce(_remediator.id)}
-                  isExpanded={expanded[_remediator.id]}
-                  toggleExpand={() =>
-                    setExpanded({
-                      ...expanded,
-                      [_remediator.id]: !expanded[_remediator.id],
-                    })
-                  }
-                  isRemoveDisabled={remediators.length === 1}
-                />
-              </Draggable>
-            ))}
-          </>
-        </Droppable>
-      </DragDrop>
+      <DragDropSort items={draggableItems} onDrop={onDrop} variant="default" />
       <AddMoreButton onClick={onAdd} dataTest="add-remediator-button">
         {t("Add more")}
       </AddMoreButton>

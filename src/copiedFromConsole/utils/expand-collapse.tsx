@@ -15,7 +15,7 @@ export const ExpandCollapse: React.FC<ExpandCollapseProps> = ({
   dataTest,
   children,
 }) => {
-  const [isExpanded, toggleExpandCollapse] = React.useState(false);
+  const [_isExpanded, toggleExpandCollapse] = React.useState(false);
   return (
     <ExpandableSection
       toggleTextExpanded={textExpanded}

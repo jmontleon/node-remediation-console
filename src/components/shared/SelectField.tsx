@@ -94,7 +94,6 @@ const SelectField: React.FC<SelectFieldProps> = ({
         onOpenChange={setIsOpen}
         onSelect={onSelect}
         isOpen={isOpen}
-        readOnly={isDisabled}
       >
         <SelectList>{getSelectItems()}</SelectList>
       </Select>

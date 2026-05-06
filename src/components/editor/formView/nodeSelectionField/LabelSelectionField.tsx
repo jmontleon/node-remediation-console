@@ -135,7 +135,7 @@ const LabelSelectionField = ({
               collapsedText={t("Show more")}
               expandedText={t("Show less")}
               defaultIsOpen
-              numChips={2}
+              numLabels={2}
             >
               {field.value.map((label) => (
                 <Label key={label} onClick={() => onDeleteLabel(label)}>

@@ -101,7 +101,7 @@
     "yup": "^0.32.11"
   },
   "engines": {
-    "node": ">=22.x"
+    "node": ">=18.x"
   },
   "packageManager": "yarn@1.22.22"
 }
