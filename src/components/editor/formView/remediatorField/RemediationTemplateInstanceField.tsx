@@ -129,7 +129,6 @@ export const RemediationTemplateField: React.FC<
         onOpenChange={setIsOpen}
         onOpenChangeKeys={["Escape"]}
         onSelect={onSelect}
-        selections={selectedValue}
         toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
           <MenuToggle
             ref={toggleRef}
