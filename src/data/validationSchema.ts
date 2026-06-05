@@ -1,6 +1,6 @@
 import * as yup from "yup";
 import { EditorType } from "data/types";
-import { TFunction } from "i18next";
+import { TFunction } from "../localization/useNodeHealthCheckTranslation";
 
 const DURATION_REGEX = /^([0-9]+(\.[0-9]+)?(ns|us|µs|ms|s|m|h))+$/;
 export const HEALTH_THRESHOLD_REGEX = /^((100|[0-9]{1,2})%|[0-9]+)$/;

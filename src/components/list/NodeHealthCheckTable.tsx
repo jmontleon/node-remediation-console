@@ -18,7 +18,7 @@ import NodeHealthCheckActionsMenu from "components/actions/NodeHealthCheckAction
 import { sortable, SortByDirection } from "@patternfly/react-table";
 import { getRemediatorLabel } from "data/remediator";
 import { EmptyBox } from "copiedFromConsole/utils/status-box";
-import { TFunction } from "i18next";
+import { TFunction } from "../../localization/useNodeHealthCheckTranslation";
 import { useNodeHealthCheckTranslation } from "localization/useNodeHealthCheckTranslation";
 import { RemediationTemplateLink } from "../shared/RemediationTemplateLink";
 

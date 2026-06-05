@@ -25,7 +25,7 @@ import * as React from "react";
 import { useNodeHealthCheckTranslation } from "localization/useNodeHealthCheckTranslation";
 import NotAvailable from "../list/NotAvailable";
 import { useModals } from "components/modals/ModalsContext";
-import { TFunction } from "i18next";
+import { TFunction } from "../../localization/useNodeHealthCheckTranslation";
 import { t_global_text_color_link_default as okColor } from "@patternfly/react-tokens";
 import { t_global_color_status_danger_default as dangerColor } from "@patternfly/react-tokens";
 import EllipsisToolTip from "components/shared/EllipsisTooltip";

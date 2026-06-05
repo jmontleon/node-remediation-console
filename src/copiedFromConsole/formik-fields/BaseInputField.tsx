@@ -42,7 +42,7 @@ const BaseInputField: React.FC<
       fieldId={fieldId}
       label={label}
       isRequired={required}
-      labelHelp={labelHelp}
+      labelHelp={labelIcon}
     >
       {children({
         ...field,

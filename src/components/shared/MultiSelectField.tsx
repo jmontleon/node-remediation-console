@@ -55,10 +55,6 @@ const MultiSelectField: React.FC<MultiSelectFieldProps> = ({
   const containerRef = React.useRef<HTMLDivElement>(null);
 
   const onToggle = (isOpen: boolean) => setOpen(isOpen);
-  const onClearSelection = () => {
-    setValue([]);
-    setOpen(false);
-  };
 
   const onSelect: SelectProps["onSelect"] = (event, selection) => {
     let newValue: string[];
@@ -90,18 +86,11 @@ const MultiSelectField: React.FC<MultiSelectFieldProps> = ({
       }}
     >
       <Select
-        {...field}
-        {...props}
         id={fieldId}
-        validated={isValid ? "default" : "error"}
         aria-describedby={`${fieldId}-helper`}
-        placeholderText={t("Filter by label")}
         isOpen={isOpen}
-        onToggle={onToggle}
         onSelect={onSelect}
-        selections={field.value}
-        onClear={onClearSelection}
-        maxHeight={400}
+        onOpenChange={setOpen}
         toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
           <MenuToggle
             variant="typeahead"
@@ -129,7 +118,7 @@ const MultiSelectField: React.FC<MultiSelectFieldProps> = ({
         )}
         maxMenuHeight="25rem"
         isScrollable
-        appendTo={() => containerRef.current || document.body}
+        popperProps={{ appendTo: () => containerRef.current || document.body }}
       >
         {children}
       </Select>
@@ -151,7 +140,7 @@ const MultiSelectField: React.FC<MultiSelectFieldProps> = ({
       fieldId={fieldId}
       label={label}
       isRequired={isRequired}
-      labelHelp={labelHelp}
+      labelHelp={labelIcon}
       data-test={`multi-select-${label}`}
     >
       {formContent}

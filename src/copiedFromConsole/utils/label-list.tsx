@@ -44,7 +44,7 @@ class TranslatedLabelList extends React.Component<LabelListProps> {
       <div className="nhc-label-list" data-test="label-list-container">
         {isEmpty(list) ? (
           <div className="text-muted" key="0">
-            {t("No labels")}
+            {t("No labels") as string}
           </div>
         ) : (
           <PfLabelGroup

@@ -76,7 +76,7 @@ const config: Configuration = {
     },
   },
   plugins: [
-    new ConsoleRemotePlugin(),
+    new ConsoleRemotePlugin({ validateSharedModules: false }),
     new CopyWebpackPlugin({
       patterns: [{ from: path.resolve(__dirname, "locales"), to: "locales" }],
     }),

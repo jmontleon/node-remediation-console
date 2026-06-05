@@ -1,4 +1,4 @@
-import { TFunction } from "react-i18next";
+import { TFunction } from "../../localization/useNodeHealthCheckTranslation";
 
 export const getDurationHelptext = (t: TFunction) =>
   t(

@@ -1,4 +1,4 @@
-import { TFunction } from "i18next";
+import { TFunction } from "../localization/useNodeHealthCheckTranslation";
 import { NodeKind } from "../copiedFromConsole/types/node";
 import { get, reduce, uniq } from "lodash-es";
 

@@ -38,7 +38,7 @@ const CheckboxField = ({
       fieldId={name}
       label={formLabel}
       isRequired={required}
-      labelHelp={labelHelp}
+      labelHelp={labelIcon}
     >
       <Checkbox
         {...{

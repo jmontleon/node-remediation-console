@@ -15,7 +15,7 @@ const EllipsisToolTip: React.FC<
   };
 
   return (
-    <Tooltip content={content} hidden={!showTooltip} appendTo="inline">
+    <Tooltip content={content} hidden={!showTooltip}>
       <div onMouseEnter={mouseEnterHandler}>{children}</div>
     </Tooltip>
   );

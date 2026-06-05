@@ -4,7 +4,7 @@ import {
   RemediationTemplate,
   Remediator,
 } from "./types";
-import { TFunction } from "i18next";
+import { TFunction } from "../localization/useNodeHealthCheckTranslation";
 import {
   PREDEFINED_REMEDIATION_TEMPLATE_KINDS,
   getKindInfo,

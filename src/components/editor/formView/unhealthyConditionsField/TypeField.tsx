@@ -3,7 +3,7 @@ import CustomTypeModal from "./CustomTypeModal";
 import SelectField, { SelectFieldProps } from "components/shared/SelectField";
 import { UnhealthyConditionFieldProps } from "./propTypes";
 import { Divider, SelectOption } from "@patternfly/react-core";
-import { TFunction } from "i18next";
+import { TFunction } from "../../../../localization/useNodeHealthCheckTranslation";
 import { useNodeHealthCheckTranslation } from "localization/useNodeHealthCheckTranslation";
 
 const getOptions = (t: TFunction) => [
