@@ -5,6 +5,7 @@ import {
   Select,
   SelectList,
   SelectOption,
+  SelectOptionProps,
   MenuFooter,
   Button,
 } from "@patternfly/react-core";
@@ -86,7 +87,7 @@ export const RemediationTemplateField: React.FC<
     [apiVersionField.value, kind]
   );
 
-  const onSelect = (_event: unknown, selection: string | number) => {
+  const onSelect = (_event: unknown, selection: SelectOptionProps['value']) => {
     const instance = instances.find(
       (i) => `${i.namespace}/${i.name}` === selection
     );
@@ -116,7 +117,7 @@ export const RemediationTemplateField: React.FC<
     return "";
   }, [kind, loaded, error, t]);
 
-  // Internal value format for selections prop (namespace/name)
+  // Internal value format for selected prop (namespace/name)
   const selectedValue = selectedInstance
     ? `${selectedInstance.namespace}/${selectedInstance.name}`
     : undefined;
@@ -129,7 +130,7 @@ export const RemediationTemplateField: React.FC<
         onOpenChange={setIsOpen}
         onOpenChangeKeys={["Escape"]}
         onSelect={onSelect}
-        selections={selectedValue}
+        selected={selectedValue}
         toggle={(toggleRef: React.Ref<MenuToggleElement>) => (
           <MenuToggle
             ref={toggleRef}

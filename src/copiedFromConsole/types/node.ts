@@ -31,6 +31,9 @@ export type NodeKind = {
     capacity?: {
       [key: string]: string;
     };
+    allocatable?: {
+      [key: string]: string;
+    };
     conditions?: NodeCondition[];
     images?: {
       names: string[];
@@ -39,6 +42,8 @@ export type NodeKind = {
     phase?: string;
     nodeInfo?: {
       operatingSystem: string;
+      architecture: string;
     };
+    addresses?: NodeAddress[];
   };
 } & K8sResourceCommon;

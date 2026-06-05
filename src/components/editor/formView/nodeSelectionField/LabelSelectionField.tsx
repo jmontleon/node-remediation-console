@@ -1,6 +1,6 @@
 import {
-  Chip,
-  ChipGroup,
+  Label,
+  LabelGroup,
   Flex,
   FlexItem,
   SelectGroup,
@@ -81,9 +81,9 @@ const LabelSelectionField = ({
         filterValue={filterValue}
         setFilterValue={setFilterValue}
       >
-        {!!roleLabels.length && (
-          <SelectGroup label={t("Role")}>
-            <SelectList>
+        <SelectList>
+          {!!roleLabels.length && (
+            <SelectGroup label={t("Role")}>
               {roleLabels.map(({ title, value }) => (
                 <SelectOption
                   key={value}
@@ -94,11 +94,9 @@ const LabelSelectionField = ({
                   {title}
                 </SelectOption>
               ))}
-            </SelectList>
-          </SelectGroup>
-        )}
-        <SelectGroup label={t("Labels")}>
-          <SelectList>
+            </SelectGroup>
+          )}
+          <SelectGroup label={t("Labels")}>
             {otherLabels.map((label) => (
               <SelectOption
                 key={label}
@@ -109,14 +107,14 @@ const LabelSelectionField = ({
                 {label}
               </SelectOption>
             ))}
-          </SelectList>
-        </SelectGroup>
+          </SelectGroup>
+        </SelectList>
       </MultiSelectField>
       {!isLoading && (
         <Flex flexWrap={{ default: "nowrap" }}>
           {selectedRoleLabels.length > 0 && (
             <FlexItem>
-              <ChipGroup
+              <LabelGroup
                 key="roles"
                 categoryName={t("Role")}
                 collapsedText={t("Show more")}
@@ -124,17 +122,17 @@ const LabelSelectionField = ({
                 defaultIsOpen
               >
                 {selectedRoleLabels.map((label) => (
-                  <Chip key={label} onClick={() => onDeleteLabel(label)}>
+                  <Label key={label} onClick={() => onDeleteLabel(label)}>
                     {label === getRoleLabel(Role.WORKER)
                       ? getRoleTitle(t, Role.WORKER)
                       : getRoleTitle(t, Role.CONTROL_PLANE)}
-                  </Chip>
+                  </Label>
                 ))}
-              </ChipGroup>
+              </LabelGroup>
             </FlexItem>
           )}
           <FlexItem>
-            <ChipGroup
+            <LabelGroup
               key="labels"
               categoryName={t("Labels")}
               collapsedText={t("Show more")}
@@ -143,11 +141,11 @@ const LabelSelectionField = ({
               numChips={2}
             >
               {field.value.map((label) => (
-                <Chip key={label} onClick={() => onDeleteLabel(label)}>
+                <Label key={label} onClick={() => onDeleteLabel(label)}>
                   {label}
-                </Chip>
+                </Label>
               ))}
-            </ChipGroup>
+            </LabelGroup>
           </FlexItem>
         </Flex>
       )}

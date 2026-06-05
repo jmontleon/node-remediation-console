@@ -47,8 +47,9 @@ const EditButton: React.FC<EditButtonProps> = (props) => {
           ? `${props.testId}-details-item__edit-button`
           : "details-item__edit-button"
       }
+      icon={<PencilAltIcon />}
     >
-      {props.children} <PencilAltIcon />
+      {props.children}
     </Button>
   );
 };

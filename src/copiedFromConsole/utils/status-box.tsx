@@ -181,7 +181,7 @@ export const StatusBox: React.FC<StatusBoxProps> = (props) => {
     const status = get(loadError, "response.status");
     if (status === 404) {
       return (
-        <PageSection variant="light">
+        <PageSection variant="default">
           <Title headingLevel="h1">{t("404: Not Found")}</Title>
         </PageSection>
       );
@@ -211,7 +211,7 @@ export const StatusBox: React.FC<StatusBoxProps> = (props) => {
     if (loaded && loadError instanceof TimeoutError) {
       return (
         <Data data={data} {...dataProps}>
-          <div className="pf-v5-u-color-200">
+          <div style={{ color: "var(--pf-t--global--text--color--subtle)" }}>
             {t("Timed out fetching new data. The data below is stale.")}
           </div>
           {props.children}

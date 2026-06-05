@@ -104,7 +104,7 @@ const NodeHealthCheckForm__: React.FC<NodeHealthCheckProps> = ({
   };
 
   return (
-    <PageSection variant="light">
+    <PageSection variant="default">
       <Flex
         direction={{ default: "column" }}
         spaceItems={{ default: "spaceItemsSm" }}

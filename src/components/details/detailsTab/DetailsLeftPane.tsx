@@ -9,7 +9,10 @@ import { useNodeHealthCheckTranslation } from "localization/useNodeHealthCheckTr
 import * as React from "react";
 import { Timestamp } from "@openshift-console/dynamic-plugin-sdk";
 import { size, get } from "lodash-es";
-import { DescriptionList } from "@patternfly/react-core";
+import {
+  DescriptionList,
+  DescriptionListGroup,
+} from "@patternfly/react-core";
 import { nodeHealthCheckStringKind } from "../../../data/model";
 
 export type ResourceSummaryProps = {
@@ -26,51 +29,53 @@ export const DetailsLeftPane: React.FC<ResourceSummaryProps> = ({
   const modalsContext = useModals();
   return (
     <DescriptionList aria-label={t("NodeHealthCheck details")}>
-      <DetailsItem label={t("Name")} obj={resource} path={"metadata.name"} />
-      <DetailsItem
-        label={t("Labels")}
-        obj={resource}
-        path="metadata.labels"
-        valueClassName="details-item__value--labels"
-        canEdit={canEdit}
-        editAsGroup
-        onEdit={() => modalsContext.openModal(ModalId.EDIT_LABELS, resource)}
-      >
-        <LabelList kind={nodeHealthCheckStringKind} labels={metadata.labels} />
-      </DetailsItem>
-      <DetailsItem
-        label={t("Annotations")}
-        obj={resource}
-        path="metadata.annotations"
-        onEdit={() =>
-          modalsContext.openModal(ModalId.EDIT_ANNOTATIONS, resource)
-        }
-      >
-        {t("{{count}} annotation", {
-          count: size(metadata.annotations),
-        })}
-      </DetailsItem>
-      <DetailsItem
-        label={t("Node selector")}
-        obj={resource}
-        path={"spec.selector"}
-      >
-        <Selector kind={t("Node")} selector={get(resource, "spec.selector")} />
-      </DetailsItem>
-      <DetailsItem
-        label={t("Created at")}
-        obj={resource}
-        path="metadata.creationTimestamp"
-      >
-        <Timestamp timestamp={metadata.creationTimestamp} />
-      </DetailsItem>
-      <DetailsItem
-        label={t("Owner")}
-        obj={resource}
-        path="metadata.ownerReferences"
-      >
-        <OwnerReferences obj={resource} />
-      </DetailsItem>
+      <DescriptionListGroup>
+        <DetailsItem label={t("Name")} obj={resource} path={"metadata.name"} />
+        <DetailsItem
+          label={t("Labels")}
+          obj={resource}
+          path="metadata.labels"
+          valueClassName="details-item__value--labels"
+          canEdit={canEdit}
+          editAsGroup
+          onEdit={() => modalsContext.openModal(ModalId.EDIT_LABELS, resource)}
+        >
+          <LabelList kind={nodeHealthCheckStringKind} labels={metadata.labels} />
+        </DetailsItem>
+        <DetailsItem
+          label={t("Annotations")}
+          obj={resource}
+          path="metadata.annotations"
+          onEdit={() =>
+            modalsContext.openModal(ModalId.EDIT_ANNOTATIONS, resource)
+          }
+        >
+          {t("{{count}} annotation", {
+            count: size(metadata.annotations),
+          })}
+        </DetailsItem>
+        <DetailsItem
+          label={t("Node selector")}
+          obj={resource}
+          path={"spec.selector"}
+        >
+          <Selector kind={t("Node")} selector={get(resource, "spec.selector")} />
+        </DetailsItem>
+        <DetailsItem
+          label={t("Created at")}
+          obj={resource}
+          path="metadata.creationTimestamp"
+        >
+          <Timestamp timestamp={metadata.creationTimestamp} />
+        </DetailsItem>
+        <DetailsItem
+          label={t("Owner")}
+          obj={resource}
+          path="metadata.ownerReferences"
+        >
+          <OwnerReferences obj={resource} />
+        </DetailsItem>
+      </DescriptionListGroup>
     </DescriptionList>
   );
 };

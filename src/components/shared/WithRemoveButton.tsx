@@ -36,9 +36,8 @@ export const WithRemoveButton = ({
           isDisabled={isDisabled}
           data-test={dataTest}
           aria-label={ariaLabel}
-        >
-          <MinusCircleIcon />
-        </Button>
+          icon={<MinusCircleIcon />}
+        />
       </FlexItem>
     </Flex>
   );

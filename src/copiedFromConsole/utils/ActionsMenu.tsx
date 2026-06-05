@@ -39,7 +39,7 @@ const ActionsMenu: React.FC<ActionsMenuProps> = ({
       isOpen={isOpen}
       onOpenChange={setIsOpen}
       popperProps={{
-        position: "right",
+        placement: "bottom-end",
       }}
       toggle={(toggleRef: React.Ref<MenuToggleElement>) =>
         isKababToggle ? (
@@ -49,9 +49,8 @@ const ActionsMenu: React.FC<ActionsMenuProps> = ({
             variant="plain"
             onClick={onToggleClick}
             isExpanded={isOpen}
-          >
-            <EllipsisVIcon />
-          </MenuToggle>
+            icon={<EllipsisVIcon />}
+          />
         ) : (
           <MenuToggle
             ref={toggleRef}

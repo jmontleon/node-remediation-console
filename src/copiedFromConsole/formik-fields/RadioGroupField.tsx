@@ -55,8 +55,8 @@ const RadioGroupField: React.FC<RadioGroupFieldProps> = ({
     <FormGroup fieldId={fieldId} className={className}>
       <Flex alignContent={{ default: "alignContentCenter" }}>
         <FlexItem>
-          <label className="pf-v5-c-form__label" id={fieldId}>
-            <span className="pf-v5-c-form__label-text">{label}</span>
+          <label className="pf-v6-c-form__label" id={fieldId}>
+            <span className="pf-v6-c-form__label-text">{label}</span>
           </label>
         </FlexItem>
         {radioButtons.map((radioButton, index) => (

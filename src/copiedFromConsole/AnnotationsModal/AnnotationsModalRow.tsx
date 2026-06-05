@@ -41,9 +41,7 @@ export const AnnotationsModalRow: React.FC<{
         />
       </GridItem>
       <GridItem span={2}>
-        <Button onClick={() => onDelete()} variant="plain">
-          <MinusCircleIcon />
-        </Button>
+        <Button onClick={() => onDelete()} variant="plain" icon={<MinusCircleIcon />} />
       </GridItem>
     </>
   );
